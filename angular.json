@@ -62,6 +62,49 @@
           },
           "defaultConfiguration": "production"
         },
+        "build-legacy": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/perceptiv-spectral",
+            "index": "src/index.html",
+            "main": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public",
+                "output": "/"
+              }
+            ],
+            "styles": [
+              "src/styles.scss"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "development"
+        },
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
@@ -70,6 +113,18 @@
             },
             "development": {
               "buildTarget": "perceptiv-spectral:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "serve-legacy": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "perceptiv-spectral:build-legacy:production"
+            },
+            "development": {
+              "buildTarget": "perceptiv-spectral:build-legacy:development"
             }
           },
           "defaultConfiguration": "development"

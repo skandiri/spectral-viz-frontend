@@ -18,7 +18,6 @@ interface PlotlyTrace {
 }
 
 interface PlotlyLayout {
-  title?: string;
   xaxis: {
     title: { text: string; standoff?: number; font?: { size: number } };
     gridcolor: string;
@@ -77,7 +76,7 @@ export class TimeWaveformChartComponent implements OnInit, OnDestroy {
     },
     showlegend: false,
     hovermode: 'closest',
-    margin: { t: 20, r: 60, b: 60, l: 60 }
+    margin: { t: 20, r: 20, b: 70, l: 70 }
   };
   plotConfig = PLOTLY_CHART_CONFIG;
 
@@ -252,6 +251,25 @@ export class TimeWaveformChartComponent implements OnInit, OnDestroy {
     this.rangeStartIndex = 0;
     this.rangeEndIndex = this.maxDataIndex;
     this.applySliderWindow();
+  }
+
+  resetZoom() {
+    if (!this.traces.length) return;
+    this.rangeStartIndex = 0;
+    this.rangeEndIndex = this.maxDataIndex;
+    const nextLayout: any = {
+      ...this.layout,
+      xaxis: { ...this.layout.xaxis, autorange: true },
+      yaxis: { ...this.layout.yaxis, autorange: true },
+    };
+    delete nextLayout.xaxis?.range;
+    delete nextLayout.yaxis?.range;
+    this.layout = nextLayout;
+    this.cdr.detectChanges();
+    setTimeout(() => {
+      this.revision++;
+      this.cdr.detectChanges();
+    });
   }
 
   private clampRange(start: number, end: number): [number, number] {

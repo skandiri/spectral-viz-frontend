@@ -501,6 +501,10 @@ export class TrendChartComponent implements OnInit, OnDestroy, AfterViewInit {
     this.resetView();
   }
 
+  resetZoom() {
+    this.resetView();
+  }
+
   onRangeStartInput(value: string) {
     const next = Number(value);
     if (!Number.isFinite(next)) return;

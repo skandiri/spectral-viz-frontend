@@ -1,50 +1,48 @@
 <div class="trend-chart-wrapper" #chartWrapper>
-  <div class="chart-toolbar">
-    <div class="toolbar-left"></div>
-
-    <div class="toolbar-title">{{ chartTitle }}</div>
-
-    <div class="toolbar-right">
-      <button class="icon-btn" type="button" title="Reset view" aria-label="Reset view" (click)="onResetViewClick()">
-        <span class="icon" aria-hidden="true">&#8634;</span>
+  <div class="chart-card">
+    <div class="chart-header">
+      <h4 class="chart-title">Vibration Trend</h4>
+      <button class="reset-zoom-btn" type="button" (click)="resetZoom()">
+        Reset Zoom
       </button>
     </div>
-  </div>
+    <div class="chart-body">
+      <plotly-plot
+        #plotlyChart
+        [data]="traces"
+        [layout]="layout"
+        [config]="plotConfig"
+        [revision]="revision"
+        (plotlyClick)="onPlotlyClick($event)">
+      </plotly-plot>
+    </div>
 
-  <plotly-plot
-    #plotlyChart
-    [data]="traces"
-    [layout]="layout"
-    [config]="plotConfig"
-    [revision]="revision"
-    (plotlyClick)="onPlotlyClick($event)">
-  </plotly-plot>
-
-  <div class="range-slider-container" *ngIf="maxDataIndex > 0">
-    <div class="range-slider-track" #rangeTrack>
-      <div
-        class="range-highlight"
-        [style.left.%]="(rangeStartIndex / maxDataIndex) * 100"
-        [style.width.%]="((rangeEndIndex - rangeStartIndex) / maxDataIndex) * 100"
-        (mousedown)="onWindowDragStart($event)"
-        title="Drag selected window">
+    <div class="range-slider-container" *ngIf="maxDataIndex > 0">
+      <div class="range-slider-track" #rangeTrack>
+        <div
+          class="range-highlight"
+          [style.left.%]="(rangeStartIndex / maxDataIndex) * 100"
+          [style.width.%]="((rangeEndIndex - rangeStartIndex) / maxDataIndex) * 100"
+          (mousedown)="onWindowDragStart($event)"
+          title="Drag selected window">
+        </div>
+        <input
+          class="range-handle range-start"
+          type="range"
+          min="0"
+          [max]="maxDataIndex"
+          [value]="rangeStartIndex"
+          (input)="onRangeStartInput($any($event.target).value)"
+          aria-label="Range start">
+        <input
+          class="range-handle range-end"
+          type="range"
+          min="0"
+          [max]="maxDataIndex"
+          [value]="rangeEndIndex"
+          (input)="onRangeEndInput($any($event.target).value)"
+          aria-label="Range end">
       </div>
-      <input
-        class="range-handle range-start"
-        type="range"
-        min="0"
-        [max]="maxDataIndex"
-        [value]="rangeStartIndex"
-        (input)="onRangeStartInput($any($event.target).value)"
-        aria-label="Range start">
-      <input
-        class="range-handle range-end"
-        type="range"
-        min="0"
-        [max]="maxDataIndex"
-        [value]="rangeEndIndex"
-        (input)="onRangeEndInput($any($event.target).value)"
-        aria-label="Range end">
     </div>
   </div>
 

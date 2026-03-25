@@ -33,6 +33,7 @@ export class VibrationDiagnosticSuiteComponent implements OnInit, OnDestroy {
   waveformData: WaveformResponse | null = null;
   waveformLoading = false;
   waveformError: string | null = null;
+  showTimeWaveform = false;
   sidebarOpen = true;
 
   private destroy$ = new Subject<void>();
@@ -79,6 +80,9 @@ export class VibrationDiagnosticSuiteComponent implements OnInit, OnDestroy {
     // Subscribe to waveform data to show/hide waveform analysis section
     this.state.waveformData$.pipe(takeUntil(this.destroy$)).subscribe(waveformData => {
       this.waveformData = waveformData;
+      if (waveformData) {
+        this.showTimeWaveform = false;
+      }
       this.cdr.markForCheck();
       
       // Auto-scroll to waveform section when data is loaded
@@ -115,5 +119,10 @@ export class VibrationDiagnosticSuiteComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       window.dispatchEvent(new Event('resize'));
     }, 350);
+  }
+
+  toggleTimeWaveform() {
+    this.showTimeWaveform = !this.showTimeWaveform;
+    this.cdr.markForCheck();
   }
 }

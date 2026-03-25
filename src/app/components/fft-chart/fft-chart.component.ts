@@ -21,7 +21,6 @@ interface PlotlyTrace {
 }
 
 interface PlotlyLayout {
-  title?: string;
   xaxis: {
     title: { text: string; standoff?: number; font?: { size: number } };
     gridcolor: string;
@@ -81,7 +80,7 @@ export class FFTChartComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     showlegend: false,
     hovermode: 'closest',
-    margin: { t: 20, r: 60, b: 60, l: 60 }
+    margin: { t: 20, r: 20, b: 70, l: 70 }
   };
   plotConfig = PLOTLY_CHART_CONFIG;
 
@@ -268,11 +267,35 @@ export class FFTChartComponent implements OnInit, OnDestroy, AfterViewInit {
     window.addEventListener('mouseup', onUp);
   }
 
-  resetSliderRange() {
-    if (!this.traces.length || !this.traces[0].x.length) return;
+  resetZoom() {
+    if (!this.traces.length) return;
     this.rangeStartIndex = 0;
     this.rangeEndIndex = this.maxDataIndex;
-    this.applySliderWindow(true);
+    const nextLayout: any = {
+      ...this.layout,
+      xaxis: { ...this.layout.xaxis, autorange: true },
+      yaxis: { ...this.layout.yaxis, autorange: true },
+    };
+    delete nextLayout.xaxis?.range;
+    delete nextLayout.yaxis?.range;
+    this.layout = nextLayout;
+    this.cdr.detectChanges();
+
+    if (this.plotElement) {
+      try {
+        Plotly.relayout(this.plotElement, {
+          'xaxis.autorange': true,
+          'yaxis.autorange': true,
+        });
+      } catch {
+        // fall back to revision-based update below
+      }
+    }
+
+    setTimeout(() => {
+      this.revision++;
+      this.cdr.detectChanges();
+    });
   }
 
   private clampRange(start: number, end: number): [number, number] {

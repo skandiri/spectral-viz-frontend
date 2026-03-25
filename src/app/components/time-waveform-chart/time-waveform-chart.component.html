@@ -1,49 +1,50 @@
 <div class="time-waveform-container">
-  <div class="chart-toolbar" *ngIf="traces.length > 0">
-    <div class="toolbar-left"></div>
-    <div class="toolbar-title">Time Waveform</div>
-    <div class="toolbar-right">
-      <button class="icon-btn" type="button" title="Refresh view" aria-label="Refresh view" (click)="resetSliderRange()">
-        <span class="icon" aria-hidden="true">&#8635;</span>
+  <div class="chart-card">
+    <div class="chart-header">
+      <h4 class="chart-title">Raw Vibration Waveform</h4>
+      <button class="reset-zoom-btn" type="button" (click)="resetZoom()">
+        Reset Zoom
       </button>
     </div>
-  </div>
-  <div *ngIf="traces.length === 0" class="no-data-placeholder">
-    <p>Click on a highlighted trend marker to view waveform data</p>
-  </div>
-  <plotly-plot
-    *ngIf="traces.length > 0"
-    [data]="traces"
-    [layout]="layout"
-    [config]="plotConfig"
-    [revision]="revision"
-  ></plotly-plot>
-
-  <div class="range-slider-container" *ngIf="traces.length > 0 && maxDataIndex > 0">
-    <div class="range-slider-track" #rangeTrack>
-      <div
-        class="range-highlight"
-        [style.left.%]="(rangeStartIndex / maxDataIndex) * 100"
-        [style.width.%]="((rangeEndIndex - rangeStartIndex) / maxDataIndex) * 100"
-        (mousedown)="onWindowDragStart($event)"
-        title="Drag selected window">
+    <div class="chart-body">
+      <div *ngIf="traces.length === 0" class="no-data-placeholder">
+        <p>Click on a highlighted trend marker to view waveform data</p>
       </div>
-      <input
-        class="range-handle range-start"
-        type="range"
-        min="0"
-        [max]="maxDataIndex"
-        [value]="rangeStartIndex"
-        (input)="onRangeStartInput($any($event.target).value)"
-        aria-label="Waveform range start">
-      <input
-        class="range-handle range-end"
-        type="range"
-        min="0"
-        [max]="maxDataIndex"
-        [value]="rangeEndIndex"
-        (input)="onRangeEndInput($any($event.target).value)"
-        aria-label="Waveform range end">
+      <plotly-plot
+        *ngIf="traces.length > 0"
+        [data]="traces"
+        [layout]="layout"
+        [config]="plotConfig"
+        [revision]="revision"
+      ></plotly-plot>
+    </div>
+
+    <div class="range-slider-container" *ngIf="traces.length > 0 && maxDataIndex > 0">
+      <div class="range-slider-track" #rangeTrack>
+        <div
+          class="range-highlight"
+          [style.left.%]="(rangeStartIndex / maxDataIndex) * 100"
+          [style.width.%]="((rangeEndIndex - rangeStartIndex) / maxDataIndex) * 100"
+          (mousedown)="onWindowDragStart($event)"
+          title="Drag selected window">
+        </div>
+        <input
+          class="range-handle range-start"
+          type="range"
+          min="0"
+          [max]="maxDataIndex"
+          [value]="rangeStartIndex"
+          (input)="onRangeStartInput($any($event.target).value)"
+          aria-label="Waveform range start">
+        <input
+          class="range-handle range-end"
+          type="range"
+          min="0"
+          [max]="maxDataIndex"
+          [value]="rangeEndIndex"
+          (input)="onRangeEndInput($any($event.target).value)"
+          aria-label="Waveform range end">
+      </div>
     </div>
   </div>
 </div>

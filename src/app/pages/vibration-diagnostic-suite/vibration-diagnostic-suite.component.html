@@ -29,8 +29,15 @@
 
     <!-- Waveform charts - only show when data is loaded -->
     <div #waveformSection *ngIf="waveformData" class="waveform-section">
-      <div class="waveform-charts-grid">
-        <app-time-waveform-chart></app-time-waveform-chart>
+      <div class="waveform-section-header">
+        <h3 class="section-title">Detailed Waveform Analysis</h3>
+        <button class="waveform-toggle-btn" (click)="toggleTimeWaveform()">
+          {{ showTimeWaveform ? 'Hide Waveform' : 'Show Waveform' }}
+        </button>
+      </div>
+
+      <div class="waveform-grid" [class.full-width]="!showTimeWaveform">
+        <app-time-waveform-chart *ngIf="showTimeWaveform"></app-time-waveform-chart>
         <app-fft-chart></app-fft-chart>
       </div>
     </div>
