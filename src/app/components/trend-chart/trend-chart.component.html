@@ -1,0 +1,63 @@
+<div class="trend-chart-wrapper" #chartWrapper>
+  <div class="chart-toolbar">
+    <div class="toolbar-left"></div>
+
+    <div class="toolbar-title">{{ chartTitle }}</div>
+
+    <div class="toolbar-right">
+      <button class="icon-btn" type="button" title="Reset view" aria-label="Reset view" (click)="onResetViewClick()">
+        <span class="icon" aria-hidden="true">&#8634;</span>
+      </button>
+    </div>
+  </div>
+
+  <plotly-plot
+    #plotlyChart
+    [data]="traces"
+    [layout]="layout"
+    [config]="plotConfig"
+    [revision]="revision"
+    (plotlyClick)="onPlotlyClick($event)">
+  </plotly-plot>
+
+  <div class="range-slider-container" *ngIf="maxDataIndex > 0">
+    <div class="range-slider-track" #rangeTrack>
+      <div
+        class="range-highlight"
+        [style.left.%]="(rangeStartIndex / maxDataIndex) * 100"
+        [style.width.%]="((rangeEndIndex - rangeStartIndex) / maxDataIndex) * 100"
+        (mousedown)="onWindowDragStart($event)"
+        title="Drag selected window">
+      </div>
+      <input
+        class="range-handle range-start"
+        type="range"
+        min="0"
+        [max]="maxDataIndex"
+        [value]="rangeStartIndex"
+        (input)="onRangeStartInput($any($event.target).value)"
+        aria-label="Range start">
+      <input
+        class="range-handle range-end"
+        type="range"
+        min="0"
+        [max]="maxDataIndex"
+        [value]="rangeEndIndex"
+        (input)="onRangeEndInput($any($event.target).value)"
+        aria-label="Range end">
+    </div>
+  </div>
+
+  <div
+    *ngIf="tooltipVisible"
+    class="custom-tooltip"
+    [style.left.px]="tooltipX"
+    [style.top.px]="tooltipY">
+    <div class="tt-time">{{ tooltipTime }}</div>
+    <div *ngFor="let row of tooltipRows" class="tt-row">
+      <span class="tt-dot" [style.background-color]="row.color"></span>
+      <span class="tt-label">{{ row.label }}:</span>
+      <span class="tt-value">{{ row.value }}</span>
+    </div>
+  </div>
+</div>

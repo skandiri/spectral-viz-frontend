@@ -1,0 +1,21 @@
+<div class="sensor-tree-panel">
+  <div class="tree-header">
+    <span class="tree-toggle" (click)="toggleTree()">
+      <span class="arrow" [ngClass]="{ rotated: treeExpanded }">►</span>
+      View Analysis
+    </span>
+  </div>
+
+  <div class="tree-content" *ngIf="treeExpanded">
+    <div class="tree-parent" *ngFor="let sensor of sensors">
+      <button
+        class="tree-child"
+        [ngClass]="{ active: selectedSensorId === sensor.sensorId }"
+        (click)="selectSensor(sensor.sensorId)"
+      >
+        <span class="sensor-dot" [ngStyle]="{ backgroundColor: sensor.statusColor || '#4CAF50' }"></span>
+        <span class="sensor-name">{{ sensor.displayName || sensor.sensorName }}</span>
+      </button>
+    </div>
+  </div>
+</div>

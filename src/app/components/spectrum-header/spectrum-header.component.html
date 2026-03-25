@@ -1,0 +1,150 @@
+<div class="spectrum-header">
+  <!-- Controls Bar (Horizontal) -->
+  <div class="controls-bar" [class.custom-open]="showCustomDatePanel">
+    <!-- Left Controls Group -->
+    <div class="controls-left">
+      <!-- Signal Type -->
+      <div class="control-inline-group duration-group" #durationGroup>
+        <label class="control-label">Signal:</label>
+        <div class="toggle-group-compact">
+          <button
+            *ngFor="let option of signalOptions"
+            class="toggle-pill-compact"
+            [ngClass]="{ active: signalType === option.value }"
+            (click)="onSignalTypeChange($any(option.value))"
+            [attr.aria-label]="'Select ' + option.label + ' signal'"
+            [attr.aria-pressed]="(signalType === option.value) ? 'true' : 'false'"
+          >
+            {{ option.label }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Axis -->
+      <div class="control-inline-group">
+        <label class="control-label">Axis:</label>
+        <div class="toggle-group-compact">
+          <button
+            *ngFor="let option of axisOptions"
+            class="toggle-pill-compact"
+            [ngClass]="{ active: selectedAxis === option.value }"
+            (click)="onAxisChange($any(option.value))"
+            [attr.aria-label]="'Select ' + option.label + ' axis'"
+            [attr.aria-pressed]="(selectedAxis === option.value) ? 'true' : 'false'"
+          >
+            {{ option.label }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Parameters -->
+      <div class="control-inline-group">
+        <label class="control-label">Parameters:</label>
+        <div class="parameters-container-compact">
+          <button
+            *ngFor="let param of availableParams"
+            class="parameter-pill-compact"
+            [ngClass]="{ active: isParameterSelected(param.id) }"
+            [style.border-color]="getParameterColor(param.id)"
+            (click)="onParameterToggle(param.id)"
+            [attr.aria-label]="(isParameterSelected(param.id) ? 'Deselect' : 'Select') + ' ' + param.label + ' parameter'"
+            [attr.aria-pressed]="isParameterSelected(param.id) ? 'true' : 'false'"
+          >
+            <span class="param-dot" [style.backgroundColor]="getParameterColor(param.id)"></span>
+            <span class="param-label">{{ param.label }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Controls (Duration) -->
+    <div class="controls-right" [class.custom-open]="showCustomDatePanel">
+      <div class="control-inline-group">
+        <label class="control-label">Duration:</label>
+        <div class="toggle-group-compact">
+          <button
+            *ngFor="let option of timeRangeOptions"
+            class="toggle-pill-compact"
+            [ngClass]="{ active: currentTimeRange === option }"
+            (click)="onDurationChange($any(option))"
+            [attr.aria-label]="'Select ' + option + ' time range'"
+            [attr.aria-pressed]="(currentTimeRange === option) ? 'true' : 'false'"
+          >
+            {{ option }}
+          </button>
+          <button
+            class="toggle-pill-compact"
+            [ngClass]="{ active: currentTimeRange === 'custom' || showCustomDatePanel }"
+            (click)="onCustomDurationClick($event)"
+            aria-label="Select custom date range"
+            [attr.aria-pressed]="(currentTimeRange === 'custom' || showCustomDatePanel) ? 'true' : 'false'"
+          >
+            Custom
+          </button>
+        </div>
+      </div>
+
+      <div class="custom-date-panel date-picker-popup" *ngIf="showCustomDatePanel" #datePickerPopup>
+        <div class="date-picker-header">
+          <h3 class="custom-date-title">Select Custom Date Range</h3>
+          <p class="custom-date-instruction">{{ customSelectionHint }}</p>
+        </div>
+
+        <div class="custom-date-row">
+          <div class="calendar">
+            <div class="month-nav">
+              <button
+                type="button"
+                class="nav-btn"
+                aria-label="Previous month"
+                (click)="goToPrevMonth()"
+              >
+                ‹
+              </button>
+              <div class="month-label">{{ currentMonthLabel }} {{ currentYear }}</div>
+              <button
+                type="button"
+                class="nav-btn"
+                aria-label="Next month"
+                (click)="goToNextMonth()"
+              >
+                ›
+              </button>
+            </div>
+
+            <div class="calendar-grid">
+              <span class="day-header" *ngFor="let day of dayHeaders">{{ day }}</span>
+              <span class="empty-cell" *ngFor="let _ of leadingEmptyCells"></span>
+              <button
+                type="button"
+                class="date-cell"
+                *ngFor="let date of daysInMonth"
+                [class.today]="isToday(date)"
+                [class.selected]="isSelected(date)"
+                [class.in-range]="isInRange(date)"
+                [class.disabled]="isDisabled(date)"
+                [disabled]="isDisabled(date)"
+                (click)="onDateClick(date)"
+              >
+                {{ date.getDate() }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="custom-date-selected">{{ customSelectionSummary }}</div>
+
+        <div class="custom-date-summary" *ngIf="selectedDayCount != null">
+          {{ selectedDayCount }} day{{ selectedDayCount === 1 ? '' : 's' }} selected
+        </div>
+
+        <div class="custom-date-error" *ngIf="customDateError">{{ customDateError }}</div>
+
+        <div class="custom-date-actions">
+          <button class="cancel-btn" (click)="cancelCustomDateRange()">Cancel</button>
+          <button class="apply-btn" (click)="applyCustomDateRange()">Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

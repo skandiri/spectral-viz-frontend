@@ -1,0 +1,567 @@
+.spectrum-header {
+  background-color: #fff;
+  padding: 16px 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  overflow: visible;
+}
+
+.controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.controls-bar.custom-open {
+  align-items: center;
+}
+
+.controls-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.controls-right {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-left: auto;
+  overflow: visible;
+  width: auto;
+  position: relative;
+}
+
+.controls-right.custom-open {
+  width: auto;
+  align-items: flex-end;
+}
+
+.control-inline-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.duration-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-label {
+  font-weight: 600;
+  color: #2C3E6B;
+  font-size: 13px;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.toggle-group-compact {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.toggle-pill-compact {
+  padding: 8px 14px;
+  border: 1px solid #D0D5DD;
+  border-radius: 20px;
+  background-color: #f8f9fa;
+  color: #2C3E6B;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: #f0f2f5;
+    border-color: #2C3E6B;
+  }
+
+  &.active {
+    background-color: #2C3E6B;
+    color: #fff;
+    border-color: #2C3E6B;
+    font-weight: 600;
+  }
+}
+
+.parameters-container-compact {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.parameter-pill-compact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1.5px solid #D0D5DD;
+  border-radius: 20px;
+  background-color: #f8f9fa;
+  color: #2C3E6B;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: #f0f2f5;
+    border-color: #2C3E6B;
+  }
+
+  &.active {
+    background-color: #2C3E6B;
+    color: #fff;
+    border-color: #2C3E6B;
+    font-weight: 600;
+  }
+}
+
+.param-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.param-label {
+  flex-shrink: 0;
+}
+
+.custom-date-panel {
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px);
+}
+
+.date-picker-popup {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 20px;
+  width: 100%;
+  min-width: 360px;
+  max-width: 420px;
+  margin-top: 8px;
+  overflow-y: visible;
+  max-height: none;
+}
+
+@media (max-height: 700px), (max-width: 420px) {
+  .date-picker-popup {
+    overflow-y: auto;
+    max-height: 480px;
+  }
+}
+
+.date-picker-header {
+  margin-bottom: 16px;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin: 0 0 4px 0;
+  }
+
+  p {
+    font-size: 12px;
+    color: #94A3B8;
+    margin: 0;
+  }
+}
+
+.custom-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0 24px 0;
+  padding: 0;
+}
+
+.custom-date-title {
+  color: #1f2937;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin-bottom: 10px;
+}
+
+.custom-date-instruction {
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.calendar {
+  width: 100%;
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.month-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2C3E6B;
+  cursor: pointer;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #64748B;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.nav-btn:hover {
+  background: #F3F4F8;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.day-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: #94A3B8;
+  padding: 8px 0;
+  text-transform: uppercase;
+}
+
+.empty-cell {
+  min-height: 36px;
+}
+
+.date-cell {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 13px;
+  color: #1a1a2e;
+  cursor: pointer;
+}
+
+.date-cell:hover:not(.disabled) {
+  background: #F3F4F8;
+}
+
+.date-cell.today {
+  border: 1px solid #2C3E6B;
+  background: #EEF2FF;
+  font-weight: 600;
+}
+
+.date-cell.selected {
+  background: #2C3E6B;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.date-cell.in-range {
+  background: #EBF5FF;
+  border-radius: 0;
+}
+
+.date-cell.disabled {
+  color: #D1D5DB;
+  cursor: not-allowed;
+}
+
+.custom-date-summary {
+  color: #4f46e5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.custom-date-selected {
+  color: #374151;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 14px 0 24px;
+  padding: 14px 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border-left: 4px solid #4f46e5;
+}
+
+.custom-date-error {
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: #fee2e2;
+  border-radius: 8px;
+  border-left: 4px solid #dc2626;
+}
+
+.custom-date-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1.5px solid #e5e7eb;
+}
+
+.apply-btn {
+  background: #4f46e5;
+  color: #ffffff;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-width: 110px;
+  text-align: center;
+}
+
+.apply-btn:hover {
+  background: #4338ca;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+  transform: translateY(-2px);
+}
+
+.apply-btn:active {
+  background: #3730a3;
+  transform: translateY(0);
+}
+
+.cancel-btn {
+  background: #ffffff;
+  color: #374151;
+  border: 1.5px solid #d1d5db;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-width: 110px;
+  text-align: center;
+}
+
+.cancel-btn:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+  color: #111827;
+  transform: translateY(-1px);
+}
+
+.cancel-btn:active {
+  background: #f3f4f6;
+  transform: translateY(0);
+}
+
+:host ::ng-deep .mat-calendar {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+:host ::ng-deep .mat-calendar-header {
+  padding: 12px 6px 16px;
+  border-bottom: 1.5px solid #f3f4f6;
+  margin-bottom: 16px;
+}
+
+:host ::ng-deep .mat-calendar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 4px 12px;
+  padding: 0 4px;
+  gap: 8px;
+}
+
+:host ::ng-deep .mat-calendar-period-button {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2C3E6B;
+  cursor: pointer;
+  text-transform: capitalize;
+  padding: 0 6px;
+}
+
+:host ::ng-deep .mat-calendar-previous-button,
+:host ::ng-deep .mat-calendar-next-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #64748B;
+  padding: 4px 8px;
+  border-radius: 4px;
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+:host ::ng-deep .mat-calendar-previous-button:hover,
+:host ::ng-deep .mat-calendar-next-button:hover {
+  background: #F3F4F8;
+}
+
+:host ::ng-deep .mat-calendar-table {
+  width: 100%;
+  margin: 0 auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+:host ::ng-deep .mat-calendar-table-header {
+  display: contents;
+}
+
+:host ::ng-deep .mat-calendar-table-header tr {
+  display: contents;
+}
+
+:host ::ng-deep .mat-calendar-table-header th {
+  font-size: 12px;
+  font-weight: 600;
+  color: #94A3B8;
+  padding: 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+:host ::ng-deep .mat-calendar-body {
+  display: contents;
+}
+
+:host ::ng-deep .mat-calendar-body tr {
+  display: contents;
+}
+
+:host ::ng-deep .mat-calendar-body-cell {
+  padding: 2px;
+  position: relative;
+  text-align: center;
+}
+
+:host ::ng-deep .mat-calendar-body-row {
+  height: auto;
+}
+
+:host ::ng-deep .mat-calendar-body-cell-content {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 13px;
+  color: #1a1a2e;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+:host ::ng-deep .mat-calendar-body-cell-content:hover:not(.mat-calendar-body-disabled) {
+  background: #F3F4F8;
+}
+
+:host ::ng-deep .mat-calendar-body-disabled .mat-calendar-body-cell-content {
+  color: #D1D5DB;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+:host ::ng-deep .mat-calendar-body-cell.custom-today .mat-calendar-body-cell-content {
+  border: 1px solid #2C3E6B;
+  font-weight: 600;
+}
+
+:host ::ng-deep .mat-calendar-body-cell.custom-today .mat-calendar-body-cell-content:hover {
+  background: #F3F4F8;
+}
+
+:host ::ng-deep .mat-calendar-body-cell.custom-range-middle .mat-calendar-body-cell-content {
+  background: #EBF5FF;
+  border-radius: 0;
+  color: #1a1a2e;
+}
+
+:host ::ng-deep .mat-calendar-body-cell.custom-range-start .mat-calendar-body-cell-content {
+  background: #2C3E6B;
+  color: #ffffff;
+  border-radius: 50% 0 0 50%;
+  font-weight: 600;
+}
+
+:host ::ng-deep .mat-calendar-body-cell.custom-range-end .mat-calendar-body-cell-content {
+  background: #2C3E6B;
+  color: #ffffff;
+  border-radius: 0 50% 50% 0;
+  font-weight: 600;
+}
+
+:host ::ng-deep .mat-calendar-element.mat-calendar-body-cell-content.mat-calendar-body-selected {
+  background: #2C3E6B;
+  color: #ffffff;
+  border-radius: 50%;
+  font-weight: 600;
+}
